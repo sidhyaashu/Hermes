@@ -1,0 +1,53 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: db_query_agent_app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    depends_on:
+      - agent_memory_db
+      - redis
+      - target_financial_db
+
+  agent_memory_db:
+    image: pgvector/pgvector:pg16
+    container_name: agent_memory_db
+    environment:
+      POSTGRES_DB: agent_memory
+      POSTGRES_USER: agent_user
+      POSTGRES_PASSWORD: agent_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - agent_memory_data:/var/lib/postgresql/data
+      - ./sql/memory_schema.sql:/docker-entrypoint-initdb.d/1-memory_schema.sql
+
+  target_financial_db:
+    image: postgres:16
+    container_name: target_financial_db
+    environment:
+      POSTGRES_DB: financial_db
+      POSTGRES_USER: financial_user
+      POSTGRES_PASSWORD: financial_password
+    ports:
+      - "5434:5432"
+    volumes:
+      - target_financial_data:/var/lib/postgresql/data
+      - ./sql/target_db_seed.sql:/docker-entrypoint-initdb.d/1-target_db_seed.sql
+      - ./sql/readonly_user.sql:/docker-entrypoint-initdb.d/2-readonly_user.sql
+
+  redis:
+    image: redis:7
+    container_name: agent_redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  agent_memory_data:
+  target_financial_data:

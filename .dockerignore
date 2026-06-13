@@ -1,0 +1,39 @@
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+FEATURES.md
+
+# Virtual Environment
+.venv
+venv
+ENV
+env
+
+# Python Cache & Builds
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.mypy_cache
+.ruff_cache
+build
+dist
+*.egg-info
+
+# IDE configuration
+.vscode
+.idea
+
+# Local Environment Credentials
+.env
+.env.*
+
+# Runtime plots and output data
+outputs
+*.log
+*.db
+*.sqlite
